@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Roguelite">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Untitled Roguelite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- In-run HUD -->
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="hp-wrap">
+      <div class="hp-bar"><div id="hp-fill"></div><div id="shield-fill"></div><span id="hp-text"></span></div>
+      <div id="room-label"></div>
+    </div>
+    <button id="pause-btn" aria-label="Pause">❚❚</button>
+  </div>
+  <div id="boss-bar" class="hidden"><div class="boss-name" id="boss-name"></div><div class="bar"><div id="boss-fill"></div></div></div>
+  <div id="abilities">
+    <button class="ab" data-slot="0"><span class="icon"></span><span class="cd"></span><span class="cdt"></span></button>
+    <button class="ab" data-slot="1"><span class="icon"></span><span class="cd"></span><span class="cdt"></span></button>
+    <button class="ab" data-slot="2"><span class="icon"></span><span class="cd"></span><span class="cdt"></span></button>
+    <button class="ab dash" data-slot="dash"><span class="icon">💨</span><span class="cd"></span><span class="cdt"></span></button>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<!-- Generic modal layer for menus -->
+<div id="screen"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
