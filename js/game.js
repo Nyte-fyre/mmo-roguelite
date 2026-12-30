@@ -51,12 +51,17 @@ export class Game {
 
   screenToWorld(sx, sy) { return { x: (sx - this.offX) / this.scale, y: (sy - this.offY) / this.scale }; }
 
-  startRun() {
-    // Room dimensions follow the screen's aspect so the arena fills the phone.
+  // Room dimensions follow the screen's current shape (portrait or landscape),
+  // so each new room fills the phone however it is held.
+  layoutRoom() {
     const ar = this.vh / this.vw;
     if (ar >= 1) { this.W = 480; this.H = Math.round(clamp(480 * ar, 640, 1100)); }
     else { this.H = 480; this.W = Math.round(clamp(480 / ar, 640, 1100)); }
     this.fitCamera();
+  }
+
+  startRun() {
+    this.layoutRoom();
 
     this.run = {
       room: 0,
@@ -124,6 +129,7 @@ export class Game {
     this.door = null;
     this.state = 'fight';
     this.stateT = 0;
+    this.layoutRoom();
     const p = this.player;
     p.x = this.W / 2; p.y = this.H - 110;
     if (this.pet) { this.pet.x = p.x - 30; this.pet.y = p.y + 24; }
